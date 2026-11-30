@@ -13,27 +13,28 @@ const PROJECTS = {
 
   /* ---------- FPGA ---------- */
 
-  balisong: {
+  analyzer: {
     area: 'fpga',
-    title: 'Balisong CV Tracker',
+    title: 'FPGA Logic Analyzer',
     status: 'progress',
-    tools: 'SystemVerilog · DE10-Lite (MAX 10) · OV7670 · SCCB · cocotb · SignalTap',
+    tools: 'SystemVerilog · DE10-Lite (MAX 10) · cocotb · Timing Analyzer · Python · CP2102',
     photos: [
-      { src: null, label: 'VGA output with markers on the tags' },
+      { src: null, label: "The capture in PulseView next to the USB analyzer's" },
     ],
     repo: null,
     stats: [
-      { v: '— fps', l: 'Frame rate', how: 'VSYNC count', target: true },
-      { v: '— MHz', l: 'Fmax', how: 'TimeQuest', target: true },
-      { v: '— px', l: 'Tracking error', target: true },
+      { v: '— MHz', l: 'Max sample rate', how: 'PLL sample clock', target: true },
+      { v: '—', l: 'Capture depth (samples)', how: 'Block RAM', target: true },
+      { v: '—', l: 'cocotb tests passing', how: 'CI', target: true },
     ],
     bullets: [
-      { t: 'An OV7670 camera streams pixels into a DE10-Lite (MAX 10), which finds 3 matte neon tags on a trainer balisong every frame and draws a marker on each plus a live stats HUD over VGA.' },
-      { t: 'Configures the camera over SCCB with a hand-written I2C master and captures RGB565 on PCLK/HREF/VSYNC.' },
-      { t: 'Thresholds each pixel per tag colour (tunable from the switches) and accumulates sum x, sum y and count per frame; a sequential divider gives the centroids. No framebuffer: a VGA frame does not fit in block RAM.' },
-      { t: 'Keeps processing in the camera clock domain and passes only centroids to the 25 MHz VGA domain through synchronizers.' },
-      { t: 'Verified in cocotb with synthetic Python frames against the C++ fixed-point golden model; debugged in SignalTap.' },
-      { t: 'Sits on a printed rig: DE10-Lite tray, mast and tilting camera head.' },
+      { t: 'An 8-channel logic analyzer built on a DE10-Lite (MAX 10): it samples GPIO pins at 100+ MHz into block RAM, triggers on an edge or a pattern, keeps the samples before and after the trigger, and sends the capture over UART to a Python client that plots it and exports .vcd files for PulseView and GTKWave. It is used to measure the other projects.' },
+      { t: 'A PLL sample clock (100 MHz+) and a 50 MHz control clock; inputs pass through 2-flip-flop synchronizers.' },
+      { t: "A rate divider, an edge/pattern trigger unit with a don't-care mask, and a pre-trigger ring buffer in dual-clock block RAM (about 8 channels × 64k samples)." },
+      { t: 'A control state machine (idle, armed, waiting, triggered, done) with synchronized status bits and handshaked settings across the two clock domains.' },
+      { t: 'A UART command interface (set rate, set trigger, arm, status, read) through a CP2102.' },
+      { t: 'Verified in cocotb against a Python golden model of the capture and trigger, in CI; checked on hardware with an on-board test-pattern generator and against a USB logic analyzer.' },
+      { t: 'Measuring Fmax, LEs and M9K used, trigger latency in cycles, and period and pulse-width error against a USB analyzer.', target: true },
     ],
   },
 
@@ -56,7 +57,7 @@ const PROJECTS = {
       { t: 'A PLL synthesizes the 25.175 MHz pixel clock from 50 MHz.' },
       { t: 'Nested counters (800 × 525 total) drive active-low hsync/vsync and a visible-area signal.' },
       { t: 'Shows colour bars, a grid, a gradient and a checkerboard from the switches, plus a box moved by KEY0/KEY1, updated once per frame.' },
-      { t: 'Every module has a cocotb testbench; timing is closed with an .sdc in Quartus TimeQuest. Balisong reuses this timing core.' },
+      { t: 'Every module has a cocotb testbench; timing is closed with an .sdc in Quartus TimeQuest. Its timing core is parameterized so other resolutions drop in.' },
       { t: 'Checked the 31.8 µs line and 16.7 ms frame on the logic analyzer.', target: true },
     ],
   },
@@ -200,9 +201,9 @@ const PROJECTS = {
     ],
     bullets: [
       { t: 'A Fixed<W,F> model with 5 rounding modes, saturate or wrap, and add, sub, mul, div and resize, tested in CI.' },
-      { t: "It is the golden model the Balisong cocotb tests check the FPGA's maths against." },
+      { t: 'It is the bit-exact golden model for FPGA DSP work.' },
       { t: 'Error measured over 100,000 samples per op across 6 Q formats (from error_report); CI passing.' },
-      { t: 'Bit-exact match with the FPGA output in cocotb.', target: true },
+      { t: 'Bit-exact match with the FPGA output.', target: true },
     ],
   },
 

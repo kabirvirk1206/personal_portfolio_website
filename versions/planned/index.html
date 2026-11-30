@@ -81,37 +81,37 @@
   <!-- ARCHITECTURE (FPGA line art) -->
   <section class="sec wrap board" id="arch" data-spy="02" data-label="Architecture">
     <figure>
-      <svg viewBox="0 0 1000 360" role="img" aria-label="Architecture of the Balisong CV tracker: OV7670 camera configured over SCCB, pixel capture, colour threshold, centroid accumulators, clock domain crossing, VGA overlay">
+      <svg viewBox="0 0 1000 360" role="img" aria-label="Architecture of the FPGA logic analyzer: 8 input channels through 2-flip-flop synchronizers, edge and pattern trigger, pre-trigger ring buffer in dual-clock block RAM, control state machine, UART command interface to a Python client that exports VCD files">
         <g class="la">
-          <rect x="30" y="140" width="120" height="70" rx="3"/>
-          <rect x="190" y="140" width="120" height="70" rx="3" class="acc"/>
-          <rect x="350" y="140" width="120" height="70" rx="3" class="acc"/>
-          <rect x="510" y="140" width="130" height="70" rx="3" class="acc"/>
-          <path d="M680 120V240" class="faint" stroke-dasharray="4 4"/>
-          <rect x="720" y="140" width="110" height="70" rx="3" class="acc"/>
-          <rect x="860" y="140" width="110" height="70" rx="3"/>
-          <rect x="190" y="40" width="120" height="50" rx="3"/>
-          <path d="M150 175H190M310 175H350M470 175H510M640 175H720M830 175H860M250 90V140"/>
-          <path class="pulse" d="M150 175H190M310 175H350M470 175H510M640 175H720M830 175H860"/>
-          <rect x="350" y="250" width="290" height="60" rx="3" class="faint" stroke-dasharray="4 4"/>
+          <rect x="30" y="140" width="110" height="70" rx="3"/>
+          <rect x="175" y="140" width="110" height="70" rx="3" class="acc"/>
+          <rect x="320" y="140" width="120" height="70" rx="3" class="acc"/>
+          <rect x="475" y="140" width="130" height="70" rx="3" class="acc"/>
+          <path d="M640 120V240" class="faint" stroke-dasharray="4 4"/>
+          <rect x="675" y="140" width="130" height="70" rx="3" class="acc"/>
+          <rect x="840" y="140" width="130" height="70" rx="3"/>
+          <rect x="675" y="40" width="130" height="50" rx="3"/>
+          <path d="M140 175H175M285 175H320M440 175H475M605 175H675M805 175H840M740 140V90"/>
+          <path class="pulse" d="M140 175H175M285 175H320M440 175H475M605 175H675M805 175H840"/>
+          <rect x="175" y="250" width="430" height="60" rx="3" class="faint" stroke-dasharray="4 4"/>
         </g>
         <g class="la-txt">
-          <text x="90" y="172">OV7670</text><text x="90" y="190" class="sm">CAMERA</text>
-          <text x="250" y="172">CAPTURE</text><text x="250" y="190" class="sm">RGB565 · PCLK</text>
-          <text x="410" y="172">THRESHOLD</text><text x="410" y="190" class="sm">PER PIXEL</text>
-          <text x="575" y="172">CENTROIDS</text><text x="575" y="190" class="sm">Σx · Σy · COUNT</text>
-          <text x="775" y="172">OVERLAY</text><text x="775" y="190" class="sm">BOXES + HUD</text>
-          <text x="915" y="172">VGA</text><text x="915" y="190" class="sm">640×480</text>
-          <text x="250" y="70">SCCB CONFIG</text>
-          <text x="495" y="285" class="sm">NO FRAMEBUFFER · REGISTERS ONLY</text>
-          <text x="680" y="110" class="sm">CDC</text>
+          <text x="85" y="172">8 CHANNELS</text><text x="85" y="190" class="sm">GPIO PROBES</text>
+          <text x="230" y="172">SYNC</text><text x="230" y="190" class="sm">2-FLIP-FLOP</text>
+          <text x="380" y="172">TRIGGER</text><text x="380" y="190" class="sm">EDGE · PATTERN</text>
+          <text x="540" y="172">RING BUFFER</text><text x="540" y="190" class="sm">DUAL-CLOCK M9K</text>
+          <text x="740" y="172">CONTROL FSM</text><text x="740" y="190" class="sm">ARMED → DONE</text>
+          <text x="905" y="172">UART</text><text x="905" y="190" class="sm">CP2102 → PYTHON</text>
+          <text x="740" y="70">.VCD → PULSEVIEW</text>
+          <text x="390" y="285" class="sm">PRE-TRIGGER SAMPLES KEPT · ~8 CH × 64K</text>
+          <text x="640" y="110" class="sm">CDC</text>
         </g>
         <g class="co-txt">
-          <text x="30" y="250"><tspan class="b">CAMERA CLOCK DOMAIN</tspan></text>
-          <text x="970" y="250" text-anchor="end"><tspan class="b">25 MHz VGA DOMAIN</tspan></text>
+          <text x="30" y="250"><tspan class="b">100+ MHz SAMPLE DOMAIN</tspan></text>
+          <text x="970" y="250" text-anchor="end"><tspan class="b">50 MHz CONTROL DOMAIN</tspan></text>
         </g>
       </svg>
-      <figcaption class="board-cap">Balisong CV Tracker · architecture · in progress</figcaption>
+      <figcaption class="board-cap">FPGA Logic Analyzer · architecture · in progress</figcaption>
     </figure>
   </section>
 
@@ -131,7 +131,7 @@
       <h2>Technical toolkit.</h2>
     </div>
     <div class="skills">
-      <div class="srow rv"><h4>HDL &amp; Verification</h4><p>SystemVerilog · Verilog · cocotb · Icarus Verilog · SignalTap · TimeQuest</p><a href="#proj-balisong">Balisong CV Tracker <em>→</em></a></div>
+      <div class="srow rv"><h4>HDL &amp; Verification</h4><p>SystemVerilog · Verilog · cocotb · Icarus Verilog · SignalTap · TimeQuest</p><a href="#proj-analyzer">FPGA Logic Analyzer <em>→</em></a></div>
       <div class="srow rv"><h4>FPGA &amp; ASIC</h4><p>Intel Quartus Prime · MAX 10 (DE10-Lite) · Tiny Tapeout (SKY130)</p><a href="#proj-vga">VGA Generator <em>→</em></a></div>
       <div class="srow rv"><h4>PCB &amp; EDA</h4><p>EasyEDA · Altium Designer · JLCPCB assembly · Schematic capture · Custom symbols &amp; footprints · 50 Ω routing · DRC · Gerbers</p><a href="#proj-shield">DE10-Lite Shield <em>→</em></a></div>
       <div class="srow rv"><h4>Embedded</h4><p>C · C++ · STM32F401 (register level) · ESP32 · Arduino · Timers (PWM, input capture) · ADC + DMA · UART · SPI · I2C</p><a href="#proj-stm32">STM32 Actuator Bench <em>→</em></a></div>
