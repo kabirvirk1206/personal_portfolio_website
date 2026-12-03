@@ -2985,25 +2985,53 @@ body::before {
 
 
 /* ---- Year 1 notes (personal page) ---- */
-.notes { max-width: 820px; margin: 0 auto; padding: clamp(1.6rem, 3.5vw, 2.6rem); border: 1px solid var(--border); background: var(--card); border-radius: var(--radius); }
-.note-head { display: grid; gap: 0.7rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--border); }
-.note-title { font-family: var(--head); font-size: clamp(1.6rem, 3.5vw, 2.1rem); font-weight: 700; letter-spacing: -0.03em; text-transform: none; }
-.note-sub { color: var(--text-2); }
-.note-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
-.note-term { margin: 2.2rem 0 0.4rem; font-family: var(--mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.course { padding: 1.3rem 0; border-bottom: 1px solid var(--border); display: grid; gap: 0.55rem; }
-.course-name { font-family: var(--head); font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); text-transform: none; }
-.course-name span { font-weight: 500; color: var(--text-2); }
-.course-rate { padding-bottom: 0.65rem; border-bottom: 1px dashed var(--border-2); font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--text-3); }
-.course-rate b { font-weight: 400; letter-spacing: 0.12em; color: var(--text-4); }
-.course-rate .on { color: var(--g1); }
-.course-rate .diff .on { color: var(--g3); }
-.course p:not(.course-rate) { color: var(--text-2); line-height: 1.7; }
-.course.wrap-up { border-bottom: 0; margin-top: 0.4rem; padding: 1.1rem 1.2rem; background: rgba(167, 139, 250, 0.06); border-left: 2px solid var(--g1); border-radius: 0 var(--radius) var(--radius) 0; }
-.course.wrap-up .course-name { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--mono); font-weight: 500; color: var(--g1); }
-.course.final { margin-top: 2rem; }
+.notes { max-width: 1100px; margin: 0 auto; }
+.notes-head { display: grid; gap: 0.8rem; justify-items: center; text-align: center; margin-bottom: 1rem; }
+.note-title { font-family: var(--head); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.035em; text-transform: none; }
+.note-sub { color: var(--text-2); max-width: 56ch; }
+.note-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.6rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.note-key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.k-star { font-style: normal; color: var(--g1); font-size: 0.95rem; }
+.k-bar { display: inline-block; width: 1.4rem; height: 0.45rem; border-radius: 3px; background: var(--g3); }
+
+.term-head { display: flex; align-items: baseline; gap: 1rem; margin: clamp(2.5rem, 5vw, 3.5rem) 0 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+.term-code { font-family: var(--head); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; letter-spacing: -0.03em; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.term-when { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); }
+
+.course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.course-card { display: grid; gap: 1rem; align-content: start; padding: clamp(1.3rem, 2.5vw, 1.7rem); border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); transition: border-color 0.25s ease, transform 0.25s ease; min-width: 0; }
+.course-card:hover { border-color: rgba(167, 139, 250, 0.45); transform: translateY(-2px); }
+.cc-head { display: grid; gap: 0.2rem; }
+.cc-code { font-family: var(--head); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); text-transform: none; }
+.cc-prof { font-size: 0.95rem; color: var(--text-2); }
+
+.cc-rates { margin: 0; display: grid; gap: 0.45rem; padding: 0.85rem 1rem; border-radius: calc(var(--radius) - 4px); background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border); }
+.cc-rates > div { display: grid; grid-template-columns: 6.5rem 1fr auto; align-items: center; gap: 0.8rem; }
+.cc-rates dt { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+.cc-rates dd { margin: 0; }
+.cc-rates .stars { display: flex; gap: 0.15rem; font-size: 1.15rem; line-height: 1; }
+.cc-rates .stars i { font-style: normal; color: rgba(255, 255, 255, 0.14); }
+.cc-rates .stars i.on { color: var(--g1); text-shadow: 0 0 10px rgba(167, 139, 250, 0.35); }
+.cc-rates .bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.25rem; max-width: 7.6rem; }
+.cc-rates .bar i { height: 0.5rem; border-radius: 3px; background: rgba(255, 255, 255, 0.1); }
+.cc-rates .bar i.on { background: var(--g3); }
+.cc-rates .bar.d1 i.on, .cc-rates .bar.d2 i.on { background: #4ade80; }
+.cc-rates .bar.d3 i.on { background: #fcd34d; }
+.cc-rates .bar.d4 i.on { background: #fb923c; }
+.cc-rates .bar.d5 i.on { background: #f472b6; }
+.cc-rates .num { font-family: var(--mono); font-size: 0.75rem; color: var(--text-2); min-width: 2.2rem; text-align: right; }
+.cc-text { color: var(--text-2); line-height: 1.7; }
+
+.wrapup { margin-top: 1.2rem; padding: 1.2rem 1.4rem; border-left: 3px solid var(--g1); border-radius: 0 var(--radius) var(--radius) 0; background: rgba(167, 139, 250, 0.07); display: grid; gap: 0.4rem; }
+.wrapup-label { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--g1); }
+.wrapup p:not(.wrapup-label) { color: var(--text); line-height: 1.7; }
+.wrapup.final { margin-top: clamp(2.5rem, 5vw, 3.5rem); border-left-color: var(--g3); background: rgba(244, 114, 182, 0.07); }
+.wrapup.final .wrapup-label { color: var(--g3); }
+
+@media (max-width: 820px) { .course-grid { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .cc-rates > div { grid-template-columns: 5.6rem 1fr auto; gap: 0.5rem; } }
+[hidden] { display: none !important; }
 .bt-panels > * { min-width: 0; }
 @media (max-width: 640px) { .bt-panels { grid-template-columns: 1fr; } .bt-panel-wide { grid-column: auto; } }
-.bt-dcol { min-width: 0; } .bt-dcol * { overflow-wrap: anywhere; } @media (max-width: 640px) { .bt-dist { gap: 0.35rem; } .bt-dcol { font-size: 0.7rem; } }
-.course-rate b { font-size: 1rem; letter-spacing: 0.08em; vertical-align: -1px; }
-[hidden] { display: none !important; }
+.bt-dcol { min-width: 0; } .bt-dcol * { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .bt-dist { gap: 0.35rem; } .bt-dcol { font-size: 0.7rem; } }
