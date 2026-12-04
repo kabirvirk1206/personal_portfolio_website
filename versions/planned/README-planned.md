@@ -24,13 +24,8 @@ Set `repo: 'https://github.com/kabirvirk1206/...'` (and optionally `video: '...'
 ## Link a focus version
 Projects are grouped by area: FPGA, Embedded, PCB, Software. That is the default order.
 Send `kabirvirk.me/?focus=embedded` or `?focus=pcb` to put that area on top for those applications.
-The focus changes the area order, the experience order and which resume the Resume buttons download.
+The focus changes the area order and the experience order.
 To add a project, give it `area: 'pcb' | 'embedded' | 'fpga' | 'software'`; it appears in that group.
-
-## Resumes
-Put the PDFs in `resumes/` with these names:
-fpgal_V3.pdf, pcb_designl_V3.pdf, embeddedl_V3.pdf (main) and
-fpgab_V3.pdf, pcb_designb_V3.pdf, embeddedb_V3.pdf (summary versions).
 
 ## Experience
 `EXPERIENCE` holds the 2 co-ops (`group: 'coop'`) and the 3 design-team entries (`group: 'team'`).

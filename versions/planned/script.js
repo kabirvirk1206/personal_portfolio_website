@@ -311,21 +311,18 @@ const EXPERIENCE = {
   },
 };
 
-// Order of the project areas for each résumé focus. FPGA first is the default.
+// Order of the project areas for each focus. FPGA first is the default.
 const FOCUS = {
   fpga: {
     label: 'FPGA / ASIC',
-    resume: 'resumes/fpgal_V3.pdf',
     areas: ['fpga', 'embedded', 'pcb', 'software'],
   },
   embedded: {
     label: 'Embedded Firmware',
-    resume: 'resumes/embeddedl_V3.pdf',
     areas: ['embedded', 'fpga', 'software', 'pcb'],
   },
   pcb: {
     label: 'Hardware / PCB',
-    resume: 'resumes/pcb_designl_V3.pdf',
     areas: ['pcb', 'embedded', 'fpga', 'software'],
   },
 };
@@ -429,7 +426,6 @@ const COMPANIES = {
   var projRoot = document.getElementById('project-list');
   var xpRoot = document.getElementById('xp-list');
   var tabs = document.querySelectorAll('[data-focus]');
-  var resumeLinks = document.querySelectorAll('[data-resume]');
 
   function render(key, animate) {
     var f = FOCUS[key] || FOCUS[DEFAULT_FOCUS];
@@ -459,7 +455,6 @@ const COMPANIES = {
       t.classList.toggle('on', on);
       t.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    resumeLinks.forEach(function (a) { a.href = f.resume; });
     document.querySelectorAll('[data-focus-label]').forEach(function (el) { el.textContent = f.label; });
     if (window.kvMotion) window.kvMotion(document);
     observe(animate);
