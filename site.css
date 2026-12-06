@@ -533,3 +533,26 @@ html, body { overflow-x: clip; }
 .avail-line i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); animation: availPing 2s ease-out infinite; }
 @keyframes availPing { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); } 80%, 100% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); } }
 @media (prefers-reduced-motion: reduce) { .avail-line i { animation: none; } }
+
+/* ---- PCB project cards (Aayan-style: media, tags, What / How / Results) ---- */
+.pgrid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-bottom: 1.1rem; align-items: start; }
+.pcard2 { display: grid; gap: 1.1rem; padding: clamp(1.2rem, 2.5vw, 1.6rem); border: 1px solid var(--line); background: var(--panel); min-width: 0; }
+.pc-head h3 { font-family: var(--head); font-size: clamp(1.4rem, 2.6vw, 1.75rem); font-weight: 700; letter-spacing: -0.03em; }
+.pc-sub { margin-top: 0.3rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink-3); }
+.pc-media { margin: 0; border: 1px solid var(--line); background: #0f0f15; overflow: hidden; }
+.pc-media img, .pc-media video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.6s ease; }
+#proj-nfc .pc-media img { object-position: center; }
+.pcard2:hover .pc-media img, .pcard2:hover .pc-media video { transform: scale(1.025); }
+.pc-media figcaption { padding: 0.55rem 0.8rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--ink-3); }
+.pc-block { display: grid; gap: 0.45rem; }
+.pc-label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.pc-block > p:not(.pc-label) { color: var(--ink-2); line-height: 1.65; }
+.pc-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; }
+.pc-list li { position: relative; padding-left: 1.1rem; color: var(--ink-2); line-height: 1.6; font-size: 0.95rem; }
+.pc-list li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+.pc-list.res li { color: var(--ink); }
+.pc-list.res li::before { background: var(--green); box-shadow: 0 0 8px rgba(74, 222, 128, 0.6); }
+@media (max-width: 960px) { .pgrid2 { grid-template-columns: 1fr; } }
+#proj-nfc .pc-media img { aspect-ratio: 1600 / 985; }
+#proj-shield .pc-media img { aspect-ratio: 1352 / 1400; max-height: 560px; object-position: center top; }
+#proj-ldo { margin-bottom: 1.1rem; }

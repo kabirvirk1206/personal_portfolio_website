@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=202612040157" />
+  <link rel="stylesheet" href="site.css?v=202612060021" />
 </head>
 <body>
 
@@ -100,6 +100,72 @@
         <p class="note">Result: manufacturable board with zero DRC violations; DC bias verified with Murata SimSurface.</p>
       </div>
     </article>
+
+    <div class="pgrid2">
+      <article class="pcard2 rv" id="proj-shield">
+        <header class="pc-head">
+          <h3>DE10-Lite Shield</h3>
+          <p class="pc-sub">Custom PCB · EasyEDA · JLCPCB assembly</p>
+        </header>
+        <figure class="pc-media">
+          <!-- To use the video instead: replace the <img> with
+               <video src="images/shield.mp4" poster="images/shield.jpg" autoplay muted loop playsinline></video> -->
+          <img class="zoom" src="images/shield.jpg" alt="Custom DE10-Lite shield plugged into the DE10-Lite FPGA board" width="1352" height="1400" />
+          <figcaption>Plugged into the DE10-Lite</figcaption>
+        </figure>
+        <ul class="tags"><li>EasyEDA</li><li>JLCPCB</li><li>TMP75 I²C</li><li>IRLB8721</li><li>Intel MAX 10</li></ul>
+        <div class="pc-block">
+          <p class="pc-label">What</p>
+          <p>An Arduino-form-factor shield based on Robert Feranec's Arduino shield design, redesigned for the DE10-Lite's 3.3 V Arduino header.</p>
+        </div>
+        <div class="pc-block">
+          <p class="pc-label">How</p>
+          <ul class="pc-list">
+            <li>Blocks: power LED, user LED, 2 servo headers, external power input with an EXT/5V power-select jumper, a MOSFET output, and a TMP75 I²C temperature sensor</li>
+            <li>Made 3.3 V-safe: I²C pull-ups and the TMP75 on 3.3 V, and a logic-level MOSFET (IRLB8721, Vth 1.7 V) that 3.3 V fully switches; servos run on their own 5 V</li>
+            <li>2 layers, 1.6 mm, black mask, HASL; custom silkscreen: name, "Temporizo, ergo sum.", "UWATERLOO EE"</li>
+          </ul>
+        </div>
+        <div class="pc-block">
+          <p class="pc-label">Results</p>
+          <ul class="pc-list res">
+            <li>0 DRC errors at order</li>
+            <li>Assembled by JLCPCB and seated on the DE10-Lite</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="pcard2 rv" id="proj-nfc">
+        <header class="pc-head">
+          <h3>NFC Business Card</h3>
+          <p class="pc-sub">Custom PCB · EasyEDA · Hack Club Hacker Card jam</p>
+        </header>
+        <figure class="pc-media">
+          <img class="zoom" src="images/nfc-card.jpg" alt="Black NFC business card PCB with silver name, contact rows, rune line and NFC antenna" width="1600" height="985" />
+          <figcaption>Assembled card (black mask, HASL silver art)</figcaption>
+        </figure>
+        <ul class="tags"><li>EasyEDA</li><li>NXP NT3H2111</li><li>NFC antenna</li><li>JLCPCB</li></ul>
+        <div class="pc-block">
+          <p class="pc-label">What</p>
+          <p>A business card with an NXP NT3H2111 tag and a PCB trace antenna, so a phone tap opens my portfolio.</p>
+        </div>
+        <div class="pc-block">
+          <p class="pc-label">How</p>
+          <ul class="pc-list">
+            <li>Antenna on LA/LB with the inner coil end crossing out on a via and bottom trace; an LED lights from harvested field power</li>
+            <li>Front: name, an Elder Futhark rune line, GitHub, LinkedIn, phone and email rows, a fading pentagon tiling and the NFC symbol; back: the NFC logo in the soldermask</li>
+            <li>88.9 × 50.8 mm, 1.0 mm, black mask, HASL silver art; assembled by JLCPCB</li>
+          </ul>
+        </div>
+        <div class="pc-block">
+          <p class="pc-label">Results</p>
+          <ul class="pc-list res">
+            <li>DRC clean (3 explained antenna/drill flags)</li>
+            <li>0.69 mm minimum clearance</li>
+          </ul>
+        </div>
+      </article>
+    </div>
 
     <div class="grid">
       <article class="card rv" id="proj-serialscope">
@@ -268,8 +334,8 @@
 </footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="Enlarged image"><button type="button" class="lb-x" aria-label="Close">×</button><img alt="" /><p class="lb-cap"></p></dialog>
-<script src="motion.js?v=202612040157"></script>
-<script src="site.js?v=202612040157"></script>
+<script src="motion.js?v=202612060021"></script>
+<script src="site.js?v=202612060021"></script>
 <script src="balisong.js"></script>
 </body>
 </html>
