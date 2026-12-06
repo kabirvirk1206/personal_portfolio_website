@@ -143,7 +143,7 @@ const PROJECTS = {
     note: 'Ordered Nov 22 · JLC-assembled',
     tools: 'EasyEDA · JLCPCB assembly · TMP75 · IRLB8721 · Quartus',
     photos: [
-      { src: null, label: 'Plugged into the DE10-Lite, angled' },
+      { kind: 'video', video: null, src: '../../images/shield.jpg', label: 'Shield running on the DE10-Lite' },   // VIDEO TO ADD
     ],
     repo: null,
     stats: [
@@ -167,7 +167,8 @@ const PROJECTS = {
     note: 'Ordered Nov 22 · JLC-assembled',
     tools: 'EasyEDA · NXP NT3H2111 · PCB antenna · NFC TagWriter + TagInfo',
     photos: [
-      { src: null, label: 'Phone tapping it with the portfolio open' },
+      { src: '../../images/nfc-card.jpg', label: 'Assembled card' },
+      { kind: 'video', video: null, label: 'Phone tapping it with the portfolio open' },   // VIDEO TO ADD
     ],
     repo: null,
     stats: [
@@ -239,6 +240,7 @@ const AREAS = {
 // Co-ops first, then design teams.
 const EXPERIENCE = {
   almag: {
+    photo: { kind: 'video', video: null, src: null, label: 'Yaskawa Motoman MH24 robot cell' },   // VIDEO TO ADD
     group: 'coop',
     company: 'almag',
     org: 'ALMAG Aluminum Inc.',
@@ -363,6 +365,12 @@ const COMPANIES = {
   }
 
   function slot(ph, title, i) {
+    if (ph.video) {
+      return '<video class="pvid" src="' + ph.video + '"' + (ph.src ? ' poster="' + ph.src + '"' : '') + ' autoplay muted loop playsinline preload="metadata" aria-label="' + esc(title + ': ' + ph.label) + '"></video>';
+    }
+    if (ph.kind === 'video' && !ph.src) {
+      return '<div class="ph-in" role="img" aria-label="' + esc(title + ': ' + ph.label + ' (video coming soon)') + '"><span>Video coming soon</span><p>' + esc(ph.label) + '</p></div>';
+    }
     if (ph.src) {
       return '<img class="zoom" src="' + ph.src + '" alt="' + esc(title + ': ' + ph.label) + '" loading="eager" />';
     }
@@ -406,7 +414,7 @@ const COMPANIES = {
     return '<li class="role' + (x.now ? ' is-now' : '') + '" id="xp-' + id + '">' +
       '<p class="role-date">' + (x.now ? '<b class="now-tag">Now</b>' : '') + esc(x.dates) + (x.status === 'progress' ? ' <span class="badge wip">In progress</span>' : '') + '</p>' +
       '<h4>' + esc(x.role) + '</h4>' +
-      (x.photo ? '<figure class="xp-photo"><img class="zoom" src="' + x.photo.src + '" alt="' + esc(x.photo.label) + '" /><figcaption>' + esc(x.photo.label) + '</figcaption></figure>' : '') +
+      (x.photo ? '<figure class="xp-photo' + (x.photo.src || x.photo.video ? '' : ' empty') + '">' + slot(x.photo, x.org, 0) + '<figcaption>' + esc(x.photo.label) + '</figcaption></figure>' : '') +
       (x.flow ? '<div class="flow">' + x.flow.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('<i></i>') + '</div>' : '') +
       bullets(x.bullets) +
       '</li>';
