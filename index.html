@@ -82,12 +82,6 @@
   .facts dd { margin: 0; }
   .resume { font-weight: 500; }
   .resume.soon { color: var(--mute); border-bottom-style: dashed; cursor: default; }
-  .longer { margin-top: 34px; }
-  .longer summary { cursor: pointer; list-style: none; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
-  .longer summary::-webkit-details-marker { display: none; }
-  .longer summary::before { content: "+ "; }
-  .longer[open] summary::before { content: "− "; }
-  .longer[open] summary { margin-bottom: 16px; }
   .links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; }
   .links a, .ul { border-bottom: 1px solid var(--faint); padding-bottom: 1px; transition: border-color 0.2s; }
   .links a:hover, .ul:hover { border-color: var(--fg); }
@@ -211,15 +205,6 @@
         <a href="https://linkedin.com/in/kabir-virk" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href="mailto:kabir.virk@uwaterloo.ca">Email ↗</a>
       </div>
-      <details class="longer">
-        <summary>Longer version</summary>
-        <p class="muted">Right now that looks like writing digital logic in Verilog with Quartus, laying out boards in Altium with WARG, and writing firmware in C/C++ for Arduino, ESP32 and STM32 projects, while building toward ASIC and FPGA design and the habits around schematic review and documentation that make hardware actually ship.</p>
-        <p class="muted">Outside of engineering, I've worked in tutoring and a health-tech startup, which mostly taught me how to communicate clearly and move fast in environments with a lot of ambiguity. Still working on the rest.</p>
-        <dl class="kv">
-          <dt>Focus</dt><dd>ASIC Design · FPGA · Embedded Systems · PCB Design</dd>
-          <dt>Tools</dt><dd>Verilog · Quartus · Altium Designer · C / C++ · Python · STM32 · ESP32</dd>
-        </dl>
-      </details>
     </section>
 
     <!-- 02 PROJECTS -->
@@ -338,7 +323,7 @@
   </main>
 </div>
 
-<footer class="foot"><span>© Kabir Virk 2026</span><a class="ul" href="about-me.html">More about me</a></footer>
+<footer class="foot"><span>© Kabir Virk 2026</span><span>kabirvirk.me</span></footer>
 
 <script>
 (function () {
