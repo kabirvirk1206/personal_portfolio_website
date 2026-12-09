@@ -4,7 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Kabir Virk</title>
+<meta name="description" content="I'm an Electrical Engineering student at Waterloo focused on ASIC design and embedded systems." />
+<meta property="og:title" content="Kabir Virk" />
+<meta property="og:description" content="Electrical Engineering (Co-op) at the University of Waterloo — ASIC design and embedded systems." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.kabirvirk.me/" />
+<meta property="og:image" content="https://www.kabirvirk.me/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="../../images/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg" />
+<link rel="shortcut icon" href="../../images/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png" />
+<link rel="manifest" href="../../images/site.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+Runic&amp;display=swap" rel="stylesheet" />
@@ -131,6 +142,11 @@
   .contact a:hover { background: var(--hover); padding-left: 8px; }
   .contact span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); padding-top: 2px; }
 
+  .contact a span.bal { font-family: var(--sans); font-size: inherit; letter-spacing: 0; text-transform: none; color: var(--fg); padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+  .bstats { list-style: none; margin: 0; padding: 0; display: inline-flex; gap: 14px; font-family: var(--mono); font-size: 12px; color: var(--mute); }
+  .bstats li { display: inline-flex; gap: 6px; }
+  .bstats li span:last-child { color: var(--fg); }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; z-index: 20; background: var(--fg); color: var(--bg); padding: 6px 10px; }
   .foot { max-width: 1180px; margin: 0 auto; padding: 0 24px 32px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--mute); letter-spacing: 0.06em; }
 
   @media (max-width: 860px) {
@@ -153,6 +169,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 
 <header class="top">
   <button class="ghost" id="ghost" type="button" aria-label="Switch to dark mode">
@@ -182,14 +199,14 @@
   <main>
     <!-- 01 ABOUT -->
     <section class="note" id="about">
-      <p class="intro">EE co-op student at Waterloo. Into ASIC, embedded and PCB design. Open to Summer 2027.</p>
+      <p class="intro">EE co-op student at Waterloo. Into ASIC, embedded and PCB design. Open to Summer 2027 internships and co-ops.</p>
       <dl class="facts">
         <div><dt>Now</dt><dd>WARG · Embedded Flight Software</dd></div>
         <div><dt>Latest</dt><dd><a class="ul" href="#projects">DE10-Lite shield</a></dd></div>
         <div><dt>Boards</dt><dd>3 PCBs designed · 0 DRC errors</dd></div>
       </dl>
       <div class="links">
-        <a class="resume" id="resume" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+        <a class="resume" href="https://drive.google.com/file/d/1NVRbMFcc0rS-0azV-CsoJZhcbFdvMBlc/view?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a>
         <a href="https://github.com/kabirvirk1206" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://linkedin.com/in/kabir-virk" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href="mailto:kabir.virk@uwaterloo.ca">Email ↗</a>
@@ -311,17 +328,17 @@
 
     <!-- 07 PERSONAL -->
     <section class="note" id="personal">
-      <p class="label">Personal</p>
+      <p class="label">Personal · Year 1 notes, balisong tracker and my setup</p>
       <div class="contact">
         <a href="../../about-me.html#blog"><span>Year 1 notes</span>Looking Back on Year 1 · every first-year EE course, rated →</a>
-        <a href="../../about-me.html#balisong"><span>Balisong</span>Balisong tracker →</a>
+        <a href="../../about-me.html#balisong"><span>Balisong</span><span class="bal">Balisong tracker <ul class="bstats" id="p-balisong"></ul> →</span></a>
         <a href="../../about-me.html#setup"><span>My setup</span>Ryzen 7 3700X · RTX 3060 · 48 GB. Currently playing Hades, Hades II, Valorant and Sekiro. →</a>
       </div>
     </section>
   </main>
 </div>
 
-<footer class="foot"><span>© Kabir Virk 2026</span><span class="runes-sm">kabirvirk.me</span></footer>
+<footer class="foot"><span>© Kabir Virk 2026</span><a class="ul" href="../../about-me.html">More about me</a></footer>
 
 <script>
 (function () {
@@ -335,14 +352,6 @@
   }
   setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
   ghost.addEventListener('click', function () { setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'); });
-
-  // résumé spot: drop resume.pdf next to this page and the link turns on by itself
-  var res = document.getElementById('resume');
-  if (res && window.fetch && location.protocol.indexOf('http') === 0) {
-    fetch(res.getAttribute('href'), { method: 'HEAD' }).then(function (r) { if (!r.ok) throw 0; }).catch(function () {
-      res.classList.add('soon'); res.removeAttribute('href'); res.textContent = 'Résumé · soon';
-    });
-  }
 
   // one section at a time, driven by the URL hash
   var notes = [].slice.call(document.querySelectorAll('.note'));
@@ -393,5 +402,6 @@
   });
 })();
 </script>
+<script src="../../balisong.js"></script>
 </body>
 </html>

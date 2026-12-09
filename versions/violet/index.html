@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kabir Virk</title>
+  <meta name="description" content="I'm an Electrical Engineering student at Waterloo focused on ASIC design and embedded systems." />
+
+  <meta property="og:title" content="Kabir Virk" />
+  <meta property="og:description" content="Electrical Engineering (Co-op) at the University of Waterloo — ASIC design and embedded systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.kabirvirk.me/" />
+  <meta property="og:image" content="https://www.kabirvirk.me/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="../../images/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg" />
+  <link rel="shortcut icon" href="../../images/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png" />
+  <link rel="manifest" href="../../images/site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../site.css?v=202612060021" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav-name" href="#top">Kabir Virk</a>
+  <p class="nav-spy" id="spy" aria-hidden="true"><b>00</b> · <span>Home</span></p>
+  <nav class="nav-links" id="navlinks" aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="nav-burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero wrap" id="top" data-spy="00" data-label="Home">
+    <p class="eyebrow line">University of Waterloo — Electrical Engineering (Co-op)</p>
+    <h1 class="hero-name">Kabir <span>Virk</span></h1>
+    <div class="hero-row">
+      <p class="hero-intro">I'm an Electrical Engineering student at Waterloo focused on ASIC design and embedded systems.</p>
+      <div class="hero-meta">
+        <p class="avail-line"><i></i>Open to Summer 2027 co-op · FPGA · ASIC · Embedded</p>
+        <div class="btns">
+          <a class="btn solid" href="https://github.com/kabirvirk1206" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/kabir-virk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="mailto:kabir.virk@uwaterloo.ca">Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec wrap" id="about" data-spy="01" data-label="About">
+    <div class="sec-head rv">
+      <p class="eyebrow">01</p>
+      <h2>About</h2>
+    </div>
+    <div class="about rv">
+      <div class="about-text">
+        <p>Right now that looks like writing digital logic in Verilog with Quartus, laying out boards in Altium with WARG, and writing firmware in C/C++ for Arduino, ESP32 and STM32 projects, while building toward ASIC and FPGA design and the habits around schematic review and documentation that make hardware actually ship.</p>
+        <p>Outside of engineering, I've worked in tutoring and a health-tech startup, which mostly taught me how to communicate clearly and move fast in environments with a lot of ambiguity. Still working on the rest.</p>
+      </div>
+      <div class="about-tags">
+        <p class="eyebrow">Focus</p>
+        <ul class="tags"><li>ASIC Design</li><li>FPGA</li><li>Embedded Systems</li><li>PCB Design</li></ul>
+        <p class="eyebrow">Tools</p>
+        <ul class="tags"><li>Verilog</li><li>Quartus</li><li>Altium Designer</li><li>C / C++</li><li>Python</li><li>STM32 · ESP32</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="sec wrap" id="projects" data-spy="02" data-label="Projects">
+    <div class="sec-head rv">
+      <p class="eyebrow">02</p>
+      <h2>Projects</h2>
+    </div>
+
+    <article class="feat rv" id="proj-ldo">
+      <div class="feat-media framed"><img class="zoom" src="../../images/PCBldo-crop.png" alt="LDO voltage regulator PCB in Altium Designer" width="900" height="562" /></div>
+      <div class="feat-body">
+        <h3>LDO Voltage Regulator PCB</h3>
+        <p>Custom LDO regulator PCB for WARG's electrical onboarding bootcamp. Full design flow in Altium: schematic, custom symbols, footprints, placement, routing, and DRC.</p>
+        <div class="stats">
+          <div><b>0</b><span>DRC violations</span></div>
+          <div><b>DC bias</b><span>Verified</span></div>
+        </div>
+        <figure class="bd"><figcaption>Block diagram</figcaption><svg viewBox="0 0 360 70" role="img" aria-label="Block diagram: input, LDO regulator, output, with input and output capacitors"><g class="bd-box"><rect x="4" y="18" width="70" height="34" rx="2"/><rect x="145" y="12" width="70" height="46" rx="2"/><rect x="286" y="18" width="70" height="34" rx="2"/></g><g class="bd-wire"><path d="M74 35H145M215 35H286"/><path d="M110 35v14M250 35v14"/></g><g class="bd-cap"><path d="M102 51h16M102 56h16M242 51h16M242 56h16"/></g><g class="bd-txt"><text x="39" y="39">V_IN</text><text x="180" y="33">LDO</text><text x="180" y="47" class="bd-sub">regulator</text><text x="321" y="39">V_OUT</text><text x="110" y="68" class="bd-sub">C_IN</text><text x="250" y="68" class="bd-sub">C_OUT</text></g></svg></figure>
+          <ul class="tags"><li>Altium Designer</li><li>PCB Design</li><li>Schematic Design</li><li>Documentation</li></ul>
+        <p class="note">Result: manufacturable board with zero DRC violations; DC bias verified with Murata SimSurface.</p>
+      </div>
+    </article>
+
+    <div class="pgrid2">
+      <article class="pcard2 rv" id="proj-shield">
+        <header class="pc-head">
+          <h3>DE10-Lite Shield</h3>
+          <p class="pc-sub">Custom PCB · EasyEDA · JLCPCB assembly</p>
+        </header>
+        <figure class="pc-media">
+          <!-- To use the video instead: replace the <img> with
+               <video src="../../images/shield.mp4" poster="images/shield.jpg" autoplay muted loop playsinline></video> -->
+          <img class="zoom" src="../../images/shield.jpg" alt="Custom DE10-Lite shield plugged into the DE10-Lite FPGA board" width="1352" height="1400" />
+          <figcaption>Plugged into the DE10-Lite</figcaption>
+        </figure>
+        <ul class="tags"><li>EasyEDA</li><li>JLCPCB</li><li>TMP75 I²C</li><li>IRLB8721</li><li>Intel MAX 10</li></ul>
+        <div class="pc-block">
+          <p class="pc-label">What</p>
+          <p>An Arduino-form-factor shield based on Robert Feranec's Arduino shield design, redesigned for the DE10-Lite's 3.3 V Arduino header.</p>
+        </div>
+        <div class="pc-block">
+          <p class="pc-label">How</p>
+          <ul class="pc-list">
+            <li>Blocks: power LED, user LED, 2 servo headers, external power input with an EXT/5V power-select jumper, a MOSFET output, and a TMP75 I²C temperature sensor</li>
+            <li>Made 3.3 V-safe: I²C pull-ups and the TMP75 on 3.3 V, and a logic-level MOSFET (IRLB8721, Vth 1.7 V) that 3.3 V fully switches; servos run on their own 5 V</li>
+            <li>2 layers, 1.6 mm, black mask, HASL; custom silkscreen: name, "Temporizo, ergo sum.", "UWATERLOO EE"</li>
+          </ul>
+        </div>
+        <div class="pc-block">
+          <p class="pc-label">Results</p>
+          <ul class="pc-list res">
+            <li>0 DRC errors at order</li>
+            <li>Assembled by JLCPCB and seated on the DE10-Lite</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="pcard2 rv" id="proj-nfc">
+        <header class="pc-head">
+          <h3>NFC Business Card</h3>
+          <p class="pc-sub">Custom PCB · EasyEDA · Hack Club Hacker Card jam</p>
+        </header>
+        <figure class="pc-media">
+          <img class="zoom" src="../../images/nfc-card.jpg" alt="Black NFC business card PCB with silver name, contact rows, rune line and NFC antenna" width="1600" height="985" />
+          <figcaption>Assembled card (black mask, HASL silver art)</figcaption>
+        </figure>
+        <ul class="tags"><li>EasyEDA</li><li>NXP NT3H2111</li><li>NFC antenna</li><li>JLCPCB</li></ul>
+        <div class="pc-block">
+          <p class="pc-label">What</p>
+          <p>A business card with an NXP NT3H2111 tag and a PCB trace antenna, so a phone tap opens my portfolio.</p>
+        </div>
+        <div class="pc-block">
+          <p class="pc-label">How</p>
+          <ul class="pc-list">
+            <li>Antenna on LA/LB with the inner coil end crossing out on a via and bottom trace; an LED lights from harvested field power</li>
+            <li>Front: name, an Elder Futhark rune line, GitHub, LinkedIn, phone and email rows, a fading pentagon tiling and the NFC symbol; back: the NFC logo in the soldermask</li>
+            <li>88.9 × 50.8 mm, 1.0 mm, black mask, HASL silver art; assembled by JLCPCB</li>
+          </ul>
+        </div>
+        <div class="pc-block">
+          <p class="pc-label">Results</p>
+          <ul class="pc-list res">
+            <li>DRC clean (3 explained antenna/drill flags)</li>
+            <li>0.69 mm minimum clearance</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid">
+      <article class="card rv" id="proj-serialscope">
+        <div class="card-media"><img class="zoom" src="../../images/SerialScope.png" alt="SerialScope web dashboard" width="900" height="562" /></div>
+        <div class="card-body">
+          <h3>SerialScope</h3>
+          <p>Web dashboard for breadboard hardware projects. FastAPI backend over WebSockets; plain HTML/CSS/JS frontend; Arduino C++ firmware.</p>
+          <div class="stats">
+            <div><b>3</b><span>MCU families</span></div>
+            <div><b>Live</b><span>Scope + I²C scan</span></div>
+          </div>
+          <figure class="bd"><figcaption>Block diagram</figcaption><svg viewBox="0 0 360 70" role="img" aria-label="Block diagram: microcontroller to serial to FastAPI to WebSocket to browser"><g class="bd-box"><rect x="4" y="18" width="78" height="34" rx="2"/><rect x="141" y="18" width="78" height="34" rx="2"/><rect x="278" y="18" width="78" height="34" rx="2"/></g><g class="bd-wire"><path d="M82 35H141M219 35H278"/></g><g class="bd-txt"><text x="43" y="33">MCU</text><text x="43" y="46" class="bd-sub">Uno·ESP32·STM32</text><text x="180" y="39">FastAPI</text><text x="317" y="39">Browser</text><text x="111" y="28" class="bd-sub">serial</text><text x="248" y="28" class="bd-sub">WebSocket</text></g></svg></figure>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>HTML/CSS/JavaScript</li><li>Arduino</li><li>ESP32</li><li>STM32</li></ul>
+          <p class="note">Result: live oscilloscope, I²C scanner, and interactive pinout for Uno, ESP32, and STM32.</p>
+        </div>
+      </article>
+
+      <article class="card rv" id="proj-rc">
+        <div class="card-media"><img class="zoom" src="../../images/Radio.jpeg" alt="Arduino radio controlled car" width="900" height="562" /></div>
+        <div class="card-body">
+          <h3>Arduino Radio Controlled Car</h3>
+          <p>Fully wireless RC car with joystick control. Two Arduinos + RF modules; custom C++ firmware.</p>
+          <div class="stats">
+            <div><b>20 m</b><span>Range</span></div>
+            <div><b>&lt;5%</b><span>Packet loss</span></div>
+            <div><b>&lt;100 ms</b><span>Latency</span></div>
+          </div>
+          <figure class="bd"><figcaption>Block diagram</figcaption><svg viewBox="0 0 360 70" role="img" aria-label="Block diagram: joystick to transmitter Arduino, RF link, receiver Arduino to motors"><g class="bd-box"><rect x="4" y="18" width="70" height="34" rx="2"/><rect x="100" y="18" width="70" height="34" rx="2"/><rect x="190" y="18" width="70" height="34" rx="2"/><rect x="286" y="18" width="70" height="34" rx="2"/></g><g class="bd-wire"><path d="M74 35H100M260 35H286"/><path d="M170 35H190" stroke-dasharray="3 3"/></g><g class="bd-txt"><text x="39" y="39">Joystick</text><text x="135" y="33">Arduino</text><text x="135" y="46" class="bd-sub">TX + RF</text><text x="225" y="33">Arduino</text><text x="225" y="46" class="bd-sub">RX + RF</text><text x="321" y="39">Motors</text><text x="180" y="12" class="bd-sub">RF</text></g></svg></figure>
+          <ul class="tags"><li>Arduino</li><li>C++</li><li>RF</li><li>Soldering</li></ul>
+          <p class="note">Result: stable up to 20 m, &lt;5% packet loss, &lt;100 ms latency.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="sec wrap" id="experience" data-spy="03" data-label="Experience">
+    <div class="sec-head rv">
+      <p class="eyebrow">03</p>
+      <h2>Experience</h2>
+    </div>
+
+    <div class="co-list">
+      <article class="co rv">
+        <header class="co-head">
+          <span class="co-mark" aria-hidden="true">W</span>
+          <div>
+            <h3>WARG</h3>
+            <p class="co-sub">Waterloo Aerial Robotics Group · Waterloo, ON</p>
+          </div>
+          <p class="co-span">Apr 2026 — Present<span>2 roles</span></p>
+        </header>
+        <ol class="roles">
+          <li class="role is-now">
+            <p class="role-date"><b class="now-tag">Now</b>Sep — Dec 2026</p>
+            <h4>Embedded Flight Software (EFS)</h4>
+          </li>
+          <li class="role-move" aria-hidden="true"><span>Moved from electrical to embedded</span></li>
+          <li class="role">
+            <p class="role-date">Apr — Aug 2026</p>
+            <h4>Electrical Team</h4>
+            <div class="flow"><span>Schematic</span><i></i><span>Layout</span><i></i><span>DRC</span></div>
+            <p>Contributing to electrical design on competition UAVs for the AEAC Student Competition.</p>
+            <ul class="dots">
+              <li>Designed and laid out an LDO voltage regulator PCB in Altium Designer for an onboarding project</li>
+              <li>Applied industry-standard component selection and layout practices</li>
+              <li>Reviewed schematics and maintained electrical design documentation</li>
+            </ul>
+            <p class="xp-foot">Altium Designer · Schematic Design · Routing · Documentation <a href="#proj-ldo">LDO build <em>→</em></a></p>
+          </li>
+        </ol>
+      </article>
+
+      <article class="co rv">
+        <header class="co-head">
+          <span class="co-mark" aria-hidden="true">T</span>
+          <div>
+            <h3>TalkToMedi</h3>
+            <p class="co-sub">Waterloo, ON · WEAccelerate</p>
+          </div>
+          <p class="co-span">Jan — Apr 2026<span>1 role</span></p>
+        </header>
+        <ol class="roles">
+          <li class="role">
+            <p class="role-date">Jan — Apr 2026</p>
+            <h4>Systems Integration Intern</h4>
+            <div class="stats">
+              <div><b>1,000+</b><span>Clinic records</span></div>
+              <div><b>&lt;2 min</b><span>Scrape time</span></div>
+              <div><b>2</b><span>Azure certs</span></div>
+            </div>
+            <p>Selected after earning two Microsoft Azure certifications in the WEAccelerate program. Focused on data tooling and workflow automation for clinic outreach.</p>
+            <ul class="dots">
+              <li>Built a web scraper retrieving 1,000+ clinic records in under two minutes</li>
+              <li>Automated social media scheduling workflow in n8n</li>
+              <li>Tested and refined a conversational AI voice agent using Vapi</li>
+            </ul>
+            <p class="xp-foot">Azure · n8n · Vapi · Cursor</p>
+          </li>
+        </ol>
+      </article>
+    </div>
+
+    <div class="list">
+      <p class="eyebrow">Earlier</p>
+      <div class="row rv"><p class="row-k">Sep 2024 — Jan 2026</p><div><h4>Tutorax Inc.</h4><p class="row-t">Academic Tutor · Toronto, ON</p></div><p>One-on-one and small group tutoring across Math and Science subjects. Tutored 20+ students with tailored lesson plans and practice tests, with an 83% client return rate after the first session.</p></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="sec wrap" id="skills" data-spy="04" data-label="Skills">
+    <div class="sec-head rv">
+      <p class="eyebrow">04</p>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills">
+      <div class="srow rv"><h4>Hardware &amp; EDA</h4><p>Altium Designer · Quartus · Arduino · ESP32 · Flipper Zero · Oscilloscope · DC Power Supply · Multimeter · Soldering · Wiring</p><a href="#proj-ldo">LDO regulator PCB <em>→</em></a></div>
+      <div class="srow rv"><h4>Languages</h4><p>C/C++ · Verilog · Python · JavaScript · HTML/CSS</p><a href="#proj-serialscope">SerialScope <em>→</em></a></div>
+      <div class="srow rv"><h4>Tools &amp; Dev</h4><p>Git · GitHub · Linux · VS Code · JetBrains · Cursor · n8n</p><a href="#experience">TalkToMedi <em>→</em></a></div>
+      <div class="srow rv"><h4>Learning Next</h4><p>Deeper Flipper Zero, Sub-GHz &amp; MCU bridging · AutoCAD for enclosure &amp; mechanical design · Raspberry Pi for computing heavy projects</p><span></span></div>
+    </div>
+    <p class="skills-note">Proficient with oscilloscopes, DC power supplies, soldering, and multimeters through ECE coursework and personal projects. MicroPython for Flipper Zero sensor logic and rapid prototyping. Bash for terminal-based projects and scripting.</p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="sec wrap" id="education" data-spy="05" data-label="Education">
+    <div class="sec-head rv">
+      <p class="eyebrow">05</p>
+      <h2>Education</h2>
+    </div>
+    <div class="list edu-list">
+      <div class="row rv"><p class="row-k">2025 — 2030</p><div><h4>University of Waterloo</h4><p class="row-t">BASc, Electrical Engineering (Co-op) · Waterloo, ON</p></div><p>Expected Graduation December 2030. Relevant courses: ECE 150 — Programming · ECE 124 — Digital Circuits · ECE 140 — Linear Circuits · ECE 198 — Project Studio</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec wrap" id="contact" data-spy="06" data-label="Contact">
+    <div class="sec-head rv">
+      <p class="eyebrow">06</p>
+      <h2>Contact</h2>
+    </div>
+    <div class="cgrid">
+      <a class="citem rv" href="mailto:kabir.virk@uwaterloo.ca"><p class="eyebrow">Waterloo Email</p><p class="cval">kabir.virk@uwaterloo.ca</p></a>
+      <a class="citem rv" href="mailto:kabirvirk1206@gmail.com"><p class="eyebrow">Personal Email</p><p class="cval">kabirvirk1206@gmail.com</p></a>
+      <a class="citem rv" href="https://linkedin.com/in/kabir-virk" target="_blank" rel="noopener noreferrer"><p class="eyebrow">LinkedIn</p><p class="cval">linkedin.com/in/kabir-virk</p></a>
+      <a class="citem rv" href="https://github.com/kabirvirk1206" target="_blank" rel="noopener noreferrer"><p class="eyebrow">GitHub</p><p class="cval">github.com/kabirvirk1206</p></a>
+    </div>
+  </section>
+
+  <!-- PERSONAL (quiet strip) -->
+  <section class="offclock wrap" id="personal" aria-label="Personal">
+    <p class="oc-label">Personal <span>· Year 1 notes, balisong tracker and my setup</span></p>
+    <div class="oc-row">
+      <a class="oc" href="../../about-me.html#blog"><b>Year 1 Notes</b><span>Looking Back on Year 1 · every first-year EE course, rated.</span><em>→</em></a>
+      <a class="oc" href="../../about-me.html#balisong"><b>Balisong Tracker</b><ul class="oc-stats" id="p-balisong"></ul><em>→</em></a>
+      <a class="oc" href="../../about-me.html#setup"><b>My Setup</b><span>Ryzen 7 3700X · RTX 3060 · 48 GB. Currently playing Hades, Hades II, Valorant and Sekiro.</span><em>→</em></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  <p>© Kabir Virk 2026</p>
+  <nav><a href="../../about-me.html">More about me</a><a href="https://github.com/kabirvirk1206" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/kabir-virk" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged image"><button type="button" class="lb-x" aria-label="Close">×</button><img alt="" /><p class="lb-cap"></p></dialog>
+<script src="../../motion.js?v=202612060021"></script>
+<script src="../../site.js?v=202612060021"></script>
+<script src="../../balisong.js"></script>
+</body>
+</html>
