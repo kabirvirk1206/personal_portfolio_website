@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kabir Virk</title>
+<link rel="icon" type="image/svg+xml" href="../../images/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+Runic&amp;display=swap" rel="stylesheet" />
+<script>
+  try { if (localStorage.getItem('kv-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #111111; --mute: #8a8a8a; --faint: #e9e9e9; --hover: #f4f4f4; --tile: #f6f6f6;
+    --sans: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --rune: 'Noto Sans Runic', serif;
+  }
+  [data-theme="dark"] { --bg: #0a0a0a; --fg: #ededed; --mute: #6f6f6f; --faint: #1f1f1f; --hover: #141414; --tile: #111111; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body { font: 13px/1.65 var(--sans); letter-spacing: 0.01em; -webkit-font-smoothing: antialiased; transition: background 0.35s ease, color 0.35s ease; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  ::selection { background: var(--fg); color: var(--bg); }
+  :focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
+
+  /* top bar */
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 56px; padding: 0 24px; background: var(--bg); transition: background 0.35s ease; }
+  .name { font-size: 11px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; }
+  .runes { justify-self: end; font-family: var(--rune); font-size: 18px; line-height: 1; color: var(--fg); opacity: 0.55; user-select: none; cursor: default; transition: opacity 0.3s, transform 0.6s ease; }
+  .runes:hover { opacity: 1; transform: rotate(90deg); }
+
+  /* ghost theme toggle */
+  .ghost { justify-self: start; display: flex; align-items: center; gap: 10px; color: var(--mute); }
+  .ghost svg { width: 22px; height: 22px; overflow: visible; transition: transform 0.4s cubic-bezier(.3,1.6,.5,1); }
+  .ghost:hover svg { transform: translateY(-2px) rotate(-6deg); }
+  .ghost .body { fill: var(--bg); stroke: var(--fg); stroke-width: 1.4; transition: fill 0.35s ease; }
+  .ghost .eye { fill: var(--fg); transition: fill 0.35s ease; }
+  [data-theme="dark"] .ghost .body { fill: var(--fg); stroke: var(--fg); }
+  [data-theme="dark"] .ghost .eye { fill: var(--bg); }
+  [data-theme="dark"] .ghost svg { filter: drop-shadow(0 0 6px rgba(255,255,255,0.35)); }
+  .ghost span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* layout: index + note */
+  .wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; max-width: 1180px; margin: 0 auto; padding: 120px 24px 96px; }
+  .index { position: sticky; top: 104px; align-self: start; display: grid; gap: 2px; }
+  .index a { display: flex; gap: 14px; padding: 4px 0; color: var(--mute); text-transform: uppercase; font-size: 11px; letter-spacing: 0.18em; transition: color 0.2s; }
+  .index a b { font-family: var(--mono); font-weight: 400; font-size: 10px; letter-spacing: 0.05em; }
+  .index a:hover, .index a.on { color: var(--fg); }
+  .index a.on b::after { content: " —"; }
+  .index .hint { margin-top: 18px; font-family: var(--mono); font-size: 10px; color: var(--mute); letter-spacing: 0.04em; }
+
+  .note { display: none; max-width: 760px; animation: in 0.45s ease both; }
+  .note.on { display: block; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  .label { margin: 0 0 28px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
+  h1 { margin: 0 0 20px; font-size: 28px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; }
+  h2 { margin: 0; font-size: 13px; font-weight: 500; }
+  p { margin: 0 0 14px; max-width: 62ch; }
+  .muted { color: var(--mute); }
+  h1.big, #about h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; max-width: 14ch; margin-bottom: 22px; }
+  .lede { font-size: 15px; max-width: 46ch; color: var(--fg); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 34px 0 0; border-top: 1px solid var(--faint); border-bottom: 1px solid var(--faint); }
+  .facts div { padding: 14px 16px 14px 0; }
+  .facts div + div { padding-left: 16px; border-left: 1px solid var(--faint); }
+  .facts dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); margin-bottom: 4px; }
+  .facts dd { margin: 0; }
+  .resume { font-weight: 500; }
+  .resume.soon { color: var(--mute); border-bottom-style: dashed; cursor: default; }
+  .longer { margin-top: 34px; }
+  .longer summary { cursor: pointer; list-style: none; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+  .longer summary::-webkit-details-marker { display: none; }
+  .longer summary::before { content: "+ "; }
+  .longer[open] summary::before { content: "− "; }
+  .longer[open] summary { margin-bottom: 16px; }
+  .links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; }
+  .links a, .ul { border-bottom: 1px solid var(--faint); padding-bottom: 1px; transition: border-color 0.2s; }
+  .links a:hover, .ul:hover { border-color: var(--fg); }
+  .status { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 28px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .status i { width: 6px; height: 6px; border-radius: 50%; background: #3ccf6e; }
+  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 20px; margin-top: 28px; }
+  .kv dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); padding-top: 2px; }
+  .kv dd { margin: 0; }
+
+  /* projects: product-style grid */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+  .tile { display: grid; gap: 10px; text-align: left; padding: 0 0 18px; }
+  .tile .img { aspect-ratio: 1 / 1; background: var(--tile); overflow: hidden; display: grid; place-items: center; transition: background 0.35s ease; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); opacity: 0.92; transition: filter 0.5s ease, transform 0.6s ease, opacity 0.3s; }
+  .tile img.contain { object-fit: contain; padding: 14%; }
+  .tile:hover img, .tile.open img { filter: none; opacity: 1; transform: scale(1.03); }
+  .tile .cap { display: flex; justify-content: space-between; gap: 10px; padding: 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
+  .tile .cap span { color: var(--mute); font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; text-transform: none; }
+  .tile.open .cap { text-decoration: underline; text-underline-offset: 4px; }
+  .detail { grid-column: 1 / -1; display: none; padding: 26px 0 40px; border-top: 1px solid var(--faint); border-bottom: 1px solid var(--faint); margin-bottom: 18px; animation: in 0.35s ease both; }
+  .detail.on { display: block; }
+  .detail h2 { font-size: 15px; margin-bottom: 4px; }
+  .detail .sub { margin-bottom: 18px; font-family: var(--mono); font-size: 10px; color: var(--mute); letter-spacing: 0.04em; }
+  .detail ul { margin: 0 0 14px; padding-left: 16px; max-width: 64ch; }
+  .detail li { margin-bottom: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-family: var(--mono); font-size: 10px; color: var(--mute); letter-spacing: 0.04em; }
+  .nums { display: flex; flex-wrap: wrap; gap: 28px; margin: 6px 0 18px; }
+  .nums b { display: block; font-size: 18px; font-weight: 500; }
+  .nums span { font-family: var(--mono); font-size: 10px; color: var(--mute); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* experience / education rows */
+  .rows { border-top: 1px solid var(--faint); }
+  .row { border-bottom: 1px solid var(--faint); }
+  .row > button { width: 100%; display: grid; grid-template-columns: 150px minmax(0, 1fr) 20px; gap: 20px; align-items: baseline; padding: 16px 0; text-align: left; transition: background 0.2s; }
+  .row > button:hover { background: var(--hover); }
+  .row .when { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; color: var(--mute); text-transform: uppercase; }
+  .row .what b { font-weight: 500; }
+  .row .what span { color: var(--mute); }
+  .row .plus { justify-self: end; color: var(--mute); transition: transform 0.25s; }
+  .row.open .plus { transform: rotate(45deg); }
+  .row .more { display: none; padding: 0 0 22px 170px; }
+  .row.open .more { display: block; animation: in 0.3s ease both; }
+  .row .more ul { margin: 0; padding-left: 16px; }
+  .now { font-family: var(--mono); font-size: 10px; color: #3ccf6e; letter-spacing: 0.08em; text-transform: uppercase; margin-left: 8px; }
+
+  .skills { display: grid; gap: 22px; }
+  .skills div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; }
+  .skills h2 { font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); padding-top: 2px; }
+
+  .contact { display: grid; gap: 0; border-top: 1px solid var(--faint); }
+  .contact a, .contact div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--faint); transition: background 0.2s, padding 0.2s; }
+  .contact a:hover { background: var(--hover); padding-left: 8px; }
+  .contact span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); padding-top: 2px; }
+
+  .foot { max-width: 1180px; margin: 0 auto; padding: 0 24px 32px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--mute); letter-spacing: 0.06em; }
+
+  @media (max-width: 860px) {
+    .top { padding: 0 16px; }
+    .wrap { grid-template-columns: 1fr; gap: 28px; padding: 84px 16px 72px; }
+    .index { position: sticky; top: 56px; z-index: 5; display: flex; gap: 18px; overflow-x: auto; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--faint); scrollbar-width: none; }
+    .index a { white-space: nowrap; }
+    .index a b, .index .hint { display: none; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .row > button { grid-template-columns: 1fr 20px; }
+    .row .when { grid-column: 1 / -1; }
+    .row .more { padding-left: 0; }
+    .skills div, .contact a, .contact div, .kv { grid-template-columns: 1fr; gap: 4px; }
+    .runes { letter-spacing: 0.2em; font-size: 12px; }
+    .ghost span { display: none; }
+    .facts { grid-template-columns: 1fr; }
+    .facts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--faint); }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <button class="ghost" id="ghost" type="button" aria-label="Switch to dark mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="body" d="M12 2.5c-4.4 0-7.5 3.3-7.5 7.6v10.6c0 .6.7.9 1.1.5l1.6-1.4 1.6 1.4c.3.3.8.3 1.1 0L12 19.8l2.1 1.4c.3.3.8.3 1.1 0l1.6-1.4 1.6 1.4c.4.4 1.1.1 1.1-.5V10.1c0-4.3-3.1-7.6-7.5-7.6z"/>
+      <ellipse class="eye" cx="9.4" cy="10.4" rx="1.1" ry="1.5"/>
+      <ellipse class="eye" cx="14.6" cy="10.4" rx="1.1" ry="1.5"/>
+    </svg>
+    <span id="mode">Light</span>
+  </button>
+  <a class="name" href="#about">Kabir Virk</a>
+  <span class="runes" title="ᛞ Dagaz: the switch from one state to the next" aria-hidden="true">ᛞ</span>
+</header>
+
+<div class="wrap">
+  <nav class="index" id="index" aria-label="Sections">
+    <a href="#about"><b>01</b>About</a>
+    <a href="#projects"><b>02</b>Projects</a>
+    <a href="#experience"><b>03</b>Experience</a>
+    <a href="#skills"><b>04</b>Skills</a>
+    <a href="#education"><b>05</b>Education</a>
+    <a href="#contact"><b>06</b>Contact</a>
+    <a href="#personal"><b>07</b>Personal</a>
+    <p class="hint">Keys 1–7 or ← →</p>
+  </nav>
+
+  <main>
+    <!-- 01 ABOUT -->
+    <section class="note" id="about">
+      <p class="label">Electrical Engineering (Co-op) · University of Waterloo</p>
+      <p class="status"><i></i>Open to Summer 2027 co-op · FPGA · ASIC · Embedded</p>
+      <h1>Digital logic, circuit boards, firmware.</h1>
+      <p class="lede">Verilog in Quartus. Boards in Altium and EasyEDA. C/C++ on STM32, ESP32 and Arduino. Building toward FPGA and ASIC design.</p>
+      <dl class="facts">
+        <div><dt>Now</dt><dd>WARG · Embedded Flight Software</dd></div>
+        <div><dt>Latest</dt><dd><a class="ul" href="#projects">DE10-Lite shield</a></dd></div>
+        <div><dt>Boards</dt><dd>3 PCBs designed · 0 DRC errors</dd></div>
+      </dl>
+      <div class="links">
+        <a class="resume" id="resume" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+        <a href="https://github.com/kabirvirk1206" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://linkedin.com/in/kabir-virk" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:kabir.virk@uwaterloo.ca">Email ↗</a>
+      </div>
+      <details class="longer">
+        <summary>Longer version</summary>
+        <p class="muted">Right now that looks like writing digital logic in Verilog with Quartus, laying out boards in Altium with WARG, and writing firmware in C/C++ for Arduino, ESP32 and STM32 projects, while building toward ASIC and FPGA design and the habits around schematic review and documentation that make hardware actually ship.</p>
+        <p class="muted">Outside of engineering, I've worked in tutoring and a health-tech startup, which mostly taught me how to communicate clearly and move fast in environments with a lot of ambiguity. Still working on the rest.</p>
+        <dl class="kv">
+          <dt>Focus</dt><dd>ASIC Design · FPGA · Embedded Systems · PCB Design</dd>
+          <dt>Tools</dt><dd>Verilog · Quartus · Altium Designer · C / C++ · Python · STM32 · ESP32</dd>
+        </dl>
+      </details>
+    </section>
+
+    <!-- 02 PROJECTS -->
+    <section class="note" id="projects">
+      <p class="label">Projects — select one</p>
+      <div class="grid" id="pgrid">
+        <button class="tile" data-p="ldo" type="button"><div class="img"><img class="contain" src="../../images/PCBldo-crop.png" alt="LDO voltage regulator PCB" /></div><p class="cap">LDO Regulator <span>PCB</span></p></button>
+        <button class="tile" data-p="shield" type="button"><div class="img"><img src="../../images/shield.jpg" alt="DE10-Lite shield" /></div><p class="cap">DE10-Lite Shield <span>PCB</span></p></button>
+        <button class="tile" data-p="nfc" type="button"><div class="img"><img src="../../images/nfc-card.jpg" alt="NFC business card" /></div><p class="cap">NFC Card <span>PCB</span></p></button>
+        <button class="tile" data-p="scope" type="button"><div class="img"><img src="../../images/SerialScope.png" alt="SerialScope dashboard" /></div><p class="cap">SerialScope <span>Software</span></p></button>
+        <button class="tile" data-p="rc" type="button"><div class="img"><img src="../../images/Radio.jpeg" alt="Arduino RC car" /></div><p class="cap">RC Car <span>Embedded</span></p></button>
+      </div>
+
+      <template id="d-ldo">
+        <h2>LDO Voltage Regulator PCB</h2><p class="sub">Altium Designer · WARG electrical onboarding</p>
+        <div class="nums"><div><b>0</b><span>DRC violations</span></div><div><b>DC bias</b><span>Verified</span></div></div>
+        <p>Custom LDO regulator PCB for WARG's electrical onboarding bootcamp. Full design flow in Altium: schematic, custom symbols, footprints, placement, routing, and DRC.</p>
+        <p class="muted">Result: manufacturable board with zero DRC violations; DC bias verified with Murata SimSurface.</p>
+        <div class="tags"><span>Altium Designer</span><span>PCB Design</span><span>Schematic Design</span><span>Documentation</span></div>
+      </template>
+      <template id="d-shield">
+        <h2>DE10-Lite Shield</h2><p class="sub">Custom PCB · EasyEDA · JLCPCB assembly</p>
+        <p>An Arduino-form-factor shield based on Robert Feranec's Arduino shield design, redesigned for the DE10-Lite's 3.3 V Arduino header.</p>
+        <ul>
+          <li>Blocks: power LED, user LED, 2 servo headers, external power input with an EXT/5V power-select jumper, a MOSFET output, and a TMP75 I²C temperature sensor</li>
+          <li>Made 3.3 V-safe: I²C pull-ups and the TMP75 on 3.3 V, and a logic-level MOSFET (IRLB8721, Vth 1.7 V) that 3.3 V fully switches; servos run on their own 5 V</li>
+          <li>2 layers, 1.6 mm, black mask, HASL; custom silkscreen: name, "Temporizo, ergo sum.", "UWATERLOO EE"</li>
+        </ul>
+        <p class="muted">Results: 0 DRC errors at order · assembled by JLCPCB and seated on the DE10-Lite</p>
+        <div class="tags"><span>EasyEDA</span><span>JLCPCB</span><span>TMP75 I²C</span><span>IRLB8721</span><span>Intel MAX 10</span></div>
+      </template>
+      <template id="d-nfc">
+        <h2>NFC Business Card</h2><p class="sub">Custom PCB · EasyEDA · Hack Club Hacker Card jam</p>
+        <p>A business card with an NXP NT3H2111 tag and a PCB trace antenna, so a phone tap opens my portfolio.</p>
+        <ul>
+          <li>Antenna on LA/LB with the inner coil end crossing out on a via and bottom trace; an LED lights from harvested field power</li>
+          <li>Front: name, an Elder Futhark rune line, GitHub, LinkedIn, phone and email rows, a fading pentagon tiling and the NFC symbol; back: the NFC logo in the soldermask</li>
+          <li>88.9 × 50.8 mm, 1.0 mm, black mask, HASL silver art; assembled by JLCPCB</li>
+        </ul>
+        <p class="muted">Results: DRC clean (3 explained antenna/drill flags) · 0.69 mm minimum clearance</p>
+        <div class="tags"><span>EasyEDA</span><span>NXP NT3H2111</span><span>NFC antenna</span><span>JLCPCB</span></div>
+      </template>
+      <template id="d-scope">
+        <h2>SerialScope</h2><p class="sub">Python · FastAPI · WebSockets · Arduino C++</p>
+        <div class="nums"><div><b>3</b><span>MCU families</span></div><div><b>Live</b><span>Scope + I²C scan</span></div></div>
+        <p>Web dashboard for breadboard hardware projects. FastAPI backend over WebSockets; plain HTML/CSS/JS frontend; Arduino C++ firmware.</p>
+        <p class="muted">Result: live oscilloscope, I²C scanner, and interactive pinout for Uno, ESP32, and STM32.</p>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>HTML/CSS/JavaScript</span><span>Arduino</span><span>ESP32</span><span>STM32</span></div>
+        <p style="margin-top:16px"><a class="ul" href="https://github.com/kabirvirk1206/python_projects_assister" target="_blank" rel="noopener noreferrer">Code ↗</a></p>
+      </template>
+      <template id="d-rc">
+        <h2>Arduino Radio Controlled Car</h2><p class="sub">Arduino · C++ · RF</p>
+        <div class="nums"><div><b>20 m</b><span>Range</span></div><div><b>&lt;5%</b><span>Packet loss</span></div><div><b>&lt;100 ms</b><span>Latency</span></div></div>
+        <p>Fully wireless RC car with joystick control. Two Arduinos + RF modules; custom C++ firmware.</p>
+        <p class="muted">Result: stable up to 20 m, &lt;5% packet loss, &lt;100 ms latency.</p>
+        <div class="tags"><span>Arduino</span><span>C++</span><span>RF</span><span>Soldering</span></div>
+      </template>
+    </section>
+
+    <!-- 03 EXPERIENCE -->
+    <section class="note" id="experience">
+      <p class="label">Experience — select a row</p>
+      <div class="rows">
+        <div class="row"><button type="button"><span class="when">Sep — Dec 2026</span><span class="what"><b>WARG</b> <span>· Embedded Flight Software (EFS)</span><em class="now">Now</em></span><span class="plus">+</span></button>
+          <div class="more"><p class="muted">Waterloo Aerial Robotics Group · Waterloo, ON. Moved from the electrical team to embedded.</p></div></div>
+        <div class="row"><button type="button"><span class="when">Apr — Aug 2026</span><span class="what"><b>WARG</b> <span>· Electrical Team</span></span><span class="plus">+</span></button>
+          <div class="more"><p>Contributing to electrical design on competition UAVs for the AEAC Student Competition.</p><ul><li>Designed and laid out an LDO voltage regulator PCB in Altium Designer for an onboarding project</li><li>Applied industry-standard component selection and layout practices</li><li>Reviewed schematics and maintained electrical design documentation</li></ul><div class="tags"><span>Altium Designer</span><span>Schematic Design</span><span>Routing</span><span>Documentation</span></div></div></div>
+        <div class="row"><button type="button"><span class="when">Jan — Apr 2026</span><span class="what"><b>TalkToMedi</b> <span>· Systems Integration Intern</span></span><span class="plus">+</span></button>
+          <div class="more"><p class="muted">Waterloo, ON · WEAccelerate</p><p>Selected after earning two Microsoft Azure certifications in the WEAccelerate program. Focused on data tooling and workflow automation for clinic outreach.</p><ul><li>Built a web scraper retrieving 1,000+ clinic records in under two minutes</li><li>Automated social media scheduling workflow in n8n</li><li>Tested and refined a conversational AI voice agent using Vapi</li></ul><div class="tags"><span>Azure</span><span>n8n</span><span>Vapi</span><span>Cursor</span></div></div></div>
+        <div class="row"><button type="button"><span class="when">Sep 2024 — Jan 2026</span><span class="what"><b>Tutorax Inc.</b> <span>· Academic Tutor</span></span><span class="plus">+</span></button>
+          <div class="more"><p class="muted">Toronto, ON</p><p>One-on-one and small group tutoring across Math and Science subjects. Tutored 20+ students with tailored lesson plans and practice tests, with an 83% client return rate after the first session.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 04 SKILLS -->
+    <section class="note" id="skills">
+      <p class="label">Skills</p>
+      <div class="skills">
+        <div><h2>Hardware &amp; EDA</h2><p>Altium Designer · Quartus · Arduino · ESP32 · Flipper Zero · Oscilloscope · DC Power Supply · Multimeter · Soldering · Wiring</p></div>
+        <div><h2>Languages</h2><p>C/C++ · Verilog · Python · JavaScript · HTML/CSS</p></div>
+        <div><h2>Tools &amp; Dev</h2><p>Git · GitHub · Linux · VS Code · JetBrains · Cursor · n8n</p></div>
+        <div><h2>Learning Next</h2><p>Deeper Flipper Zero, Sub-GHz &amp; MCU bridging · AutoCAD for enclosure &amp; mechanical design · Raspberry Pi for computing heavy projects</p></div>
+      </div>
+      <p class="muted" style="margin-top:28px">Proficient with oscilloscopes, DC power supplies, soldering, and multimeters through ECE coursework and personal projects. MicroPython for Flipper Zero sensor logic and rapid prototyping. Bash for terminal-based projects and scripting.</p>
+    </section>
+
+    <!-- 05 EDUCATION -->
+    <section class="note" id="education">
+      <p class="label">Education</p>
+      <div class="rows">
+        <div class="row open"><button type="button"><span class="when">2025 — 2030</span><span class="what"><b>University of Waterloo</b> <span>· BASc, Electrical Engineering (Co-op)</span></span><span class="plus">+</span></button>
+          <div class="more"><p class="muted">Waterloo, ON · Expected Graduation December 2030.</p><p>Relevant courses: ECE 150 — Programming · ECE 124 — Digital Circuits · ECE 140 — Linear Circuits · ECE 198 — Project Studio</p></div></div>
+      </div>
+    </section>
+
+    <!-- 06 CONTACT -->
+    <section class="note" id="contact">
+      <p class="label">Contact</p>
+      <div class="contact">
+        <a href="mailto:kabir.virk@uwaterloo.ca"><span>Waterloo email</span>kabir.virk@uwaterloo.ca</a>
+        <a href="mailto:kabirvirk1206@gmail.com"><span>Personal email</span>kabirvirk1206@gmail.com</a>
+        <a href="https://linkedin.com/in/kabir-virk" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>linkedin.com/in/kabir-virk ↗</a>
+        <a href="https://github.com/kabirvirk1206" target="_blank" rel="noopener noreferrer"><span>GitHub</span>github.com/kabirvirk1206 ↗</a>
+      </div>
+    </section>
+
+    <!-- 07 PERSONAL -->
+    <section class="note" id="personal">
+      <p class="label">Personal</p>
+      <div class="contact">
+        <a href="../../about-me.html#blog"><span>Year 1 notes</span>Looking Back on Year 1 · every first-year EE course, rated →</a>
+        <a href="../../about-me.html#balisong"><span>Balisong</span>Balisong tracker →</a>
+        <a href="../../about-me.html#setup"><span>My setup</span>Ryzen 7 3700X · RTX 3060 · 48 GB. Currently playing Hades, Hades II, Valorant and Sekiro. →</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot"><span>© Kabir Virk 2026</span><span class="runes-sm">kabirvirk.me</span></footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var ghost = document.getElementById('ghost'), mode = document.getElementById('mode');
+  function setTheme(t) {
+    if (t === 'dark') root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    mode.textContent = t === 'dark' ? 'Dark' : 'Light';
+    ghost.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    try { localStorage.setItem('kv-theme', t); } catch (e) {}
+  }
+  setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  ghost.addEventListener('click', function () { setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'); });
+
+  // résumé spot: drop resume.pdf next to this page and the link turns on by itself
+  var res = document.getElementById('resume');
+  if (res && window.fetch && location.protocol.indexOf('http') === 0) {
+    fetch(res.getAttribute('href'), { method: 'HEAD' }).then(function (r) { if (!r.ok) throw 0; }).catch(function () {
+      res.classList.add('soon'); res.removeAttribute('href'); res.textContent = 'Résumé · soon';
+    });
+  }
+
+  // one section at a time, driven by the URL hash
+  var notes = [].slice.call(document.querySelectorAll('.note'));
+  var links = [].slice.call(document.querySelectorAll('.index a'));
+  var ids = notes.map(function (n) { return n.id; });
+  function show(id) {
+    if (ids.indexOf(id) < 0) id = 'about';
+    notes.forEach(function (n) { n.classList.toggle('on', n.id === id); });
+    links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
+    var active = document.querySelector('.index a.on');
+    if (active && active.scrollIntoView && window.innerWidth < 860) active.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); window.scrollTo(0, 0); });
+  show(location.hash.slice(1));
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('load', function () { window.scrollTo(0, 0); });
+
+  // keys: 1-7 jump, arrows step
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
+    var cur = ids.indexOf((location.hash || '#about').slice(1)); if (cur < 0) cur = 0;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= ids.length) location.hash = ids[n - 1];
+    else if (e.key === 'ArrowRight') location.hash = ids[Math.min(cur + 1, ids.length - 1)];
+    else if (e.key === 'ArrowLeft') location.hash = ids[Math.max(cur - 1, 0)];
+  });
+
+  // projects: click a tile to open its details right under that row
+  var grid = document.getElementById('pgrid');
+  var panel = document.createElement('div'); panel.className = 'detail';
+  grid.addEventListener('click', function (e) {
+    var t = e.target.closest('.tile'); if (!t) return;
+    var wasOpen = t.classList.contains('open');
+    grid.querySelectorAll('.tile').forEach(function (x) { x.classList.remove('open'); });
+    if (wasOpen) { panel.classList.remove('on'); panel.remove(); return; }
+    t.classList.add('open');
+    panel.innerHTML = document.getElementById('d-' + t.dataset.p).innerHTML;
+    var tiles = [].slice.call(grid.querySelectorAll('.tile'));
+    var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    var i = tiles.indexOf(t), last = Math.min(tiles.length - 1, Math.floor(i / cols) * cols + cols - 1);
+    tiles[last].after(panel);
+    panel.classList.remove('on'); void panel.offsetWidth; panel.classList.add('on');
+  });
+
+  // experience / education rows expand
+  document.querySelectorAll('.row > button').forEach(function (b) {
+    b.addEventListener('click', function () { b.parentNode.classList.toggle('open'); });
+  });
+})();
+</script>
+</body>
+</html>
