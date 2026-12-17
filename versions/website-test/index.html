@@ -108,8 +108,8 @@
   .dmedia .shot { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 152px); margin: 0; cursor: zoom-in; }
   .dmedia .slot { width: 100%; max-width: 560px; margin: 0; }
   .dtext { grid-column: 2; grid-row: 2; padding: 36px 56px 48px; overflow: auto; }
-  .dback { grid-column: 2; grid-row: 1; justify-self: start; padding: 56px 56px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); transition: color 0.2s; }
-  .dback:hover { color: var(--fg); }
+  .dback { grid-column: 2; grid-row: 1; justify-self: start; margin: 48px 56px 0; padding: 10px 16px; border: 1px solid var(--fg); font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg); transition: background 0.2s, color 0.2s; }
+  .dback:hover, .dback:focus-visible { background: var(--fg); color: var(--bg); }
   body.locked { overflow: hidden; }
   .detail h2 { font-size: 15px; margin-bottom: 4px; }
   .detail .sub { margin-bottom: 18px; font-family: var(--mono); font-size: 11px; color: var(--mute); letter-spacing: 0.04em; }
@@ -178,7 +178,7 @@
     .dmedia { padding: 16px; overflow: visible; }
     .dmedia .shot { max-height: 56vh; }
     .dtext { padding: 24px 16px 48px; overflow: visible; }
-    .dback { position: sticky; top: 0; z-index: 2; display: block; width: 100%; padding: 14px 16px; text-align: left; background: var(--bg); border-bottom: 1px solid var(--faint); }
+    .dback { position: sticky; top: 0; z-index: 2; display: block; width: 100%; margin: 0; padding: 16px; border: 0; border-bottom: 1px solid var(--fg); text-align: left; background: var(--bg); font-size: 13px; }
     .skills div, .contact a, .contact div, .kv { grid-template-columns: 1fr; gap: 4px; }
     .runes { letter-spacing: 0.2em; font-size: 12px; }
     .ghost span { display: none; }
@@ -294,7 +294,7 @@
     <section class="note" id="experience">
       <p class="label">Experience — select a row</p>
       <div class="rows">
-        <div class="row"><button type="button"><span class="when">Sep — Dec 2026</span><span class="what"><b>ALMAG Aluminum</b> <span>· Manufacturing Engineering Co-op</span></span><span class="plus">+</span></button>
+        <div class="row"><button type="button"><span class="when">Sep — Dec 2026</span><span class="what"><b>ALMAG Aluminum</b> <span>· Electrical Engineering Co-op</span></span><span class="plus">+</span></button>
           <div class="more"><p class="muted">Brampton, ON</p><img class="xshot" src="../../images/almag-robot.jpg" alt="Yaskawa Motoman MH24 robot cell at ALMAG" /><ul><li>Maintained plant layout drawings in AutoCAD and SolidWorks; wrote work instructions with start-up and shutdown procedures</li><li>Learned CNC programming and used it to streamline material flow through machining</li><li>Programmed a Yaskawa Motoman MH24 in INFORM with its PLC interface, then trained operators on the cell</li></ul><p class="skl"><b>Skills:</b> AutoCAD · SolidWorks · CNC Programming · Robot Programming (INFORM) · PLC · Technical Writing</p></div></div>
         <div class="row"><button type="button"><span class="when">Apr 2026 — Now</span><span class="what"><b>WARG</b> <span>· 2 roles</span><em class="now">Now</em></span><span class="plus">+</span></button>
           <div class="more"><p class="muted">Waterloo Aerial Robotics Group · Waterloo, ON</p><div class="roles"><div class="role"><h3>Embedded Flight Software (EFS)</h3><p class="rwhen">Sep 2026 — Now</p><p>Moved from the electrical team to embedded flight software.</p><p class="skl"><b>Skills:</b> Embedded Systems · C/C++</p></div><div class="role"><h3>Electrical Team</h3><p class="rwhen">Apr — Aug 2026</p><p>Electrical design on competition UAVs for the AEAC Student Competition.</p><ul><li>Designed and laid out an LDO voltage regulator PCB in Altium Designer for an onboarding project</li><li>Applied industry-standard component selection and layout practices</li><li>Reviewed schematics and maintained electrical design documentation</li></ul><p class="skl"><b>Skills:</b> Altium Designer · Schematic Design · Routing · Documentation</p></div></div></div></div>
