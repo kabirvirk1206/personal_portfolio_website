@@ -105,8 +105,13 @@
   /* project view: full screen, photo left, details right */
   .detail { position: fixed; inset: 56px 0 0 0; z-index: 9; display: none; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); background: var(--bg); animation: in 0.3s ease both; }
   .detail.on { display: grid; }
-  .dmedia { grid-column: 1; grid-row: 1 / span 2; display: grid; place-items: center; align-content: center; gap: 18px; padding: 48px; background: var(--tile); overflow: auto; }
-  .dmedia .shot { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 152px); margin: 0; cursor: zoom-in; }
+  .dmedia { grid-column: 1; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 0; padding: 40px 48px; background: var(--tile); overflow: hidden; }
+  .dmedia .shot { display: block; flex: 1 1 auto; width: 100%; min-height: 0; height: 100%; object-fit: contain; margin: 0; cursor: zoom-in; }
+  .thumbs { display: flex; flex: none; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .thumb { width: 76px; height: 56px; padding: 0; overflow: hidden; border: 1px solid var(--faint); background: var(--bg); opacity: 0.55; transition: opacity 0.2s, border-color 0.2s; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb:hover { opacity: 1; }
+  .thumb.on { opacity: 1; border-color: var(--fg); }
   .dmedia .slot { width: 100%; max-width: 560px; margin: 0; }
   .dtext { grid-column: 2; grid-row: 2; padding: 36px 56px 48px; overflow: auto; }
   .dback { grid-column: 2; grid-row: 1; justify-self: start; margin: 48px 56px 0; padding: 10px 16px; border: 1px solid var(--fg); font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg); transition: background 0.2s, color 0.2s; }
@@ -184,7 +189,8 @@
     .row .more { padding-left: 0; }
     .detail.on { display: block; overflow: auto; }
     .dmedia { padding: 16px; overflow: visible; }
-    .dmedia .shot { max-height: 56vh; }
+    .dmedia .shot { flex: none; width: auto; height: auto; max-width: 100%; max-height: 56vh; }
+    .thumb { width: 64px; height: 48px; }
     .dtext { padding: 24px 16px 48px; overflow: visible; }
     .dback { position: sticky; top: 0; z-index: 2; display: block; width: 100%; margin: 0; padding: 16px; border: 0; border-bottom: 1px solid var(--fg); text-align: left; background: var(--bg); font-size: 13px; }
     .skills div, .contact a, .contact div, .kv { grid-template-columns: 1fr; gap: 4px; }
@@ -281,6 +287,9 @@
       </template>
       <template id="d-shield">
         <h2>DE10-Lite Shield</h2><p class="sub">Custom PCB · EasyEDA · JLCPCB assembly</p>
+        <img class="shot" src="../../images/shield.jpg" alt="DE10-Lite shield plugged into the board" />
+        <img class="shot" src="../../images/shield-schematic.png" alt="DE10-Lite shield schematic" />
+        <img class="shot" src="../../images/shield-layout.png" alt="DE10-Lite shield PCB layout" />
         <div class="slot"><span>Video · shield running on the DE10-Lite</span></div>
         <div class="nums"><div><b>0</b><span>DRC errors</span></div><div class="t"><b>—/4</b><span>Blocks brought up</span></div><div class="t"><b>± — °C</b><span>Temp vs thermometer</span></div></div>
         <p>An Arduino-form-factor shield based on Robert Feranec's design, redesigned for the DE10-Lite's 3.3 V Arduino header.</p>
@@ -289,7 +298,9 @@
       </template>
       <template id="d-nfc">
         <h2>NFC Business Card</h2><p class="sub">Custom PCB · EasyEDA · Hack Club Hacker Card jam</p>
-        <img class="shot" src="../../images/nfc-card.jpg" alt="Assembled NFC card" />
+        <img class="shot" src="../../images/nfc-card.jpg" alt="Assembled NFC business card" />
+        <img class="shot" src="../../images/nfc-layout.png" alt="NFC card PCB layout" />
+        <img class="shot" src="../../images/nfc-schematic.png" alt="NFC card schematic" />
         <div class="slot"><span>Video · phone tapping it with the portfolio open</span></div>
         <div class="nums"><div><b>Clean</b><span>DRC</span></div><div><b>0.69 mm</b><span>Min clearance</span></div><div class="t"><b>— cm</b><span>Read range</span></div></div>
         <p>A business card with an NXP NT3H2111 tag and a PCB trace antenna, so a phone tap opens my portfolio.</p>
@@ -298,6 +309,8 @@
       </template>
       <template id="d-ldo">
         <h2>LDO Voltage Regulator PCB</h2><p class="sub">Altium Designer · WARG electrical onboarding</p>
+        <img class="shot" src="../../images/ldo-3d.png" alt="LDO regulator PCB, Altium 3D view" />
+        <img class="shot" src="../../images/ldo-schematic.png" alt="LDO regulator schematic" />
         
         <div class="nums"><div><b>0</b><span>DRC violations</span></div><div><b>3.28 V</b><span>vs 3.30 V target</span></div></div>
         <p>LDO regulator PCB for WARG onboarding. TCR2EF33 in SOT-25 with custom symbols and footprints, DC bias checked in Murata SimSurfing, fabricated at JLCPCB.</p>
@@ -316,6 +329,8 @@
       <template id="d-scope">
         <h2>SerialScope</h2><p class="sub">Python · WebSockets · Arduino C++</p>
         <img class="shot" src="../../images/SerialScope.png" alt="SerialScope dashboard" />
+        <img class="shot" src="../../images/serialscope-scope.jpg" alt="SerialScope live scope" />
+        <img class="shot" src="../../images/serialscope-pinout.jpg" alt="SerialScope pinout and I2C scanner" />
         <div class="nums"><div><b>3</b><span>Boards</span></div><div><b>10 / 12-bit</b><span>ADC</span></div><div><b>~20/s</b><span>Scope rate</span></div></div>
         <p>Web dashboard for microcontroller bring-up: live scope over WebSockets, clickable pinouts for Uno, ESP32 and STM32, an I²C scanner and board auto-detect. Also plots the STM32 bench telemetry.</p>
         <ul><li class="tg">Target: scope rate past the 20/s cap; I²C scan timed</li></ul>
@@ -451,12 +466,34 @@
     var media = document.createElement('div'); media.className = 'dmedia';
     var text = document.createElement('div'); text.className = 'dtext';
     text.innerHTML = document.getElementById('d-' + t.dataset.p).innerHTML;
-    var items = text.querySelectorAll('.shot, .slot');
-    if (items.length) items.forEach(function (n) { media.appendChild(n); });
-    else {
+    // every photo in the template becomes a gallery: one big photo that fits the pane, thumbnails below
+    var shots = [].slice.call(text.querySelectorAll('.shot'));
+    shots.forEach(function (n) { n.remove(); });
+    if (!shots.length) {
       var timg = t.querySelector('img');
-      if (timg) { var big = document.createElement('img'); big.className = 'shot'; big.src = timg.getAttribute('src'); big.alt = timg.alt; media.appendChild(big); }
+      if (timg) { var f = document.createElement('img'); f.src = timg.getAttribute('src'); f.alt = timg.alt; shots = [f]; }
     }
+    if (shots.length) {
+      var main = document.createElement('img');
+      main.className = 'shot'; main.src = shots[0].getAttribute('src'); main.alt = shots[0].alt;
+      media.appendChild(main);
+      if (shots.length > 1) {
+        var strip = document.createElement('div'); strip.className = 'thumbs';
+        shots.forEach(function (s, i) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'thumb' + (i ? '' : ' on');
+          b.setAttribute('aria-label', s.alt || ('Photo ' + (i + 1)));
+          var im = document.createElement('img'); im.src = s.getAttribute('src'); im.alt = ''; b.appendChild(im);
+          b.addEventListener('click', function () {
+            main.src = s.getAttribute('src'); main.alt = s.alt;
+            strip.querySelectorAll('.thumb').forEach(function (x) { x.classList.remove('on'); });
+            b.classList.add('on');
+          });
+          strip.appendChild(b);
+        });
+        media.appendChild(strip);
+      }
+    }
+    text.querySelectorAll('.slot').forEach(function (n) { media.appendChild(n); });
     panel.replaceChildren(back, media, text);
     panel.classList.remove('on'); void panel.offsetWidth; panel.classList.add('on');
     document.body.classList.add('locked');
