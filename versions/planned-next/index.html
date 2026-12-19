@@ -121,6 +121,7 @@
   .detail .sub { margin-bottom: 18px; font-family: var(--mono); font-size: 11px; color: var(--mute); letter-spacing: 0.04em; }
   .detail ul { margin: 0 0 14px; padding-left: 16px; max-width: 64ch; }
   .detail li { margin-bottom: 4px; }
+  .dsec { margin: 30px 0 10px; font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--mute); letter-spacing: 0.04em; }
   .nums { display: flex; flex-wrap: wrap; gap: 28px; margin: 6px 0 18px; }
   .nums b { display: block; font-size: 18px; font-weight: 500; }
@@ -291,10 +292,20 @@
         <img class="shot" src="../../images/shield-schematic.png" alt="DE10-Lite shield schematic" />
         <img class="shot" src="../../images/shield-layout.png" alt="DE10-Lite shield PCB layout" />
         <div class="slot"><span>Video · shield running on the DE10-Lite</span></div>
-        <div class="nums"><div><b>0</b><span>DRC errors</span></div><div class="t"><b>—/4</b><span>Blocks brought up</span></div><div class="t"><b>± — °C</b><span>Temp vs thermometer</span></div></div>
+        <div class="nums"><div><b>0</b><span>DRC errors</span></div><div><b>4/4</b><span>Blocks brought up</span></div><div><b>±1 °C</b><span>Temp vs thermometer</span></div></div>
         <p>An Arduino-form-factor shield based on Robert Feranec's design, redesigned for the DE10-Lite's 3.3 V Arduino header.</p>
-        <ul><li>Power LED, user LED, 2 servo headers, EXT/5V power select, a MOSFET output and a TMP75 I²C sensor</li><li>3.3 V-safe: pull-ups and TMP75 on 3.3 V, logic-level IRLB8721 MOSFET; servos on their own 5 V</li><li>2 layers, 1.6 mm, black mask, HASL; silkscreen: name, "Temporizo, ergo sum.", "UWATERLOO EE"</li><li class="tg">Target: bring-up of LED, TMP75, servo sweep and MOSFET load; rails and I²C checked</li></ul>
-        <div class="tags"><span>EasyEDA</span><span>JLCPCB</span><span>TMP75 I²C</span><span>IRLB8721</span><span>Intel MAX 10</span></div>
+        <ul><li>Power LED, user LED, 2 servo headers, EXT/5V power select, a MOSFET output and a TMP75 I²C sensor</li><li>3.3 V-safe: pull-ups and TMP75 on 3.3 V, logic-level IRLB8721 MOSFET; servos on their own 5 V</li><li>2 layers, 1.6 mm, black mask, HASL; silkscreen: name, "Temporizo, ergo sum.", "UWATERLOO EE"</li></ul>
+        <h3 class="dsec">Firmware · SystemVerilog on the DE10-Lite</h3>
+        <p>Brought up all 4 blocks from SystemVerilog, each its own top-level in one Quartus project (MAX 10, 10M50).</p>
+        <ul>
+          <li>LED: SW0 drives the shield LED</li>
+          <li>TMP75 over I²C: an I²C master with open-drain lines and NACK detection, plus a TMP75 controller that reads every 250 ms and shows the temperature (e.g. 23.2 C) on HEX5–HEX0</li>
+          <li>Servo: 50 Hz PWM with 1.0–2.0 ms pulses set by SW7–0, and an auto-sweep on SW9</li>
+          <li>MOSFET: 1 kHz PWM low-side switch with 256 duty steps</li>
+          <li>Routed I²C to the top-row SDA/SCL pins after finding the DE10-Lite's A4/A5 go to the ADC, not to FPGA pins</li>
+        </ul>
+        <p class="muted">Results: temperature within ±1 °C of a reference thermometer · 1.00 and 2.00 ms servo pulses at a 20 ms period · 1000 Hz PWM at 49.9% duty · verified in Icarus simulation and on hardware</p>
+        <div class="tags"><span>EasyEDA</span><span>JLCPCB</span><span>SystemVerilog</span><span>Quartus</span><span>Icarus Verilog</span><span>TMP75 I²C</span><span>IRLB8721</span><span>Intel MAX 10</span></div>
       </template>
       <template id="d-nfc">
         <h2>NFC Business Card</h2><p class="sub">Custom PCB · EasyEDA · Hack Club Hacker Card jam</p>
